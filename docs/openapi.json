@@ -1,0 +1,153 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "AegisCare EHR API",
+    "version": "1.0.0"
+  },
+  "servers": [{ "url": "https://agentic-3dd76b47.vercel.app/api" }],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [{ "BearerAuth": [] }],
+  "paths": {
+    "/auth/signup": {
+      "post": {
+        "summary": "Create a patient or doctor account",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "email": { "type": "string" },
+                  "password": { "type": "string" },
+                  "role": { "type": "string", "enum": ["patient", "doctor"] },
+                  "specialization": { "type": "string" }
+                },
+                "required": ["name", "email", "password", "role"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Account created"
+          },
+          "409": {
+            "description": "Email already exists"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Authenticate user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                },
+                "required": ["email", "password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Success" },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/users/me": {
+      "get": {
+        "summary": "Get current profile",
+        "responses": {
+          "200": { "description": "Profile data" }
+        }
+      },
+      "put": {
+        "summary": "Update profile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Updated" } }
+      }
+    },
+    "/appointments": {
+      "post": {
+        "summary": "Patient books appointment",
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/appointments/patient": {
+      "get": {
+        "summary": "List patient appointments"
+      }
+    },
+    "/appointments/doctor": {
+      "get": {
+        "summary": "List doctor schedule"
+      }
+    },
+    "/appointments/{id}": {
+      "patch": {
+        "summary": "Update appointment status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ]
+      }
+    },
+    "/appointments/admin": {
+      "get": {
+        "summary": "Admin list appointments"
+      }
+    },
+    "/appointments/analytics/daily": {
+      "get": { "summary": "Daily appointment counts" }
+    },
+    "/prescriptions": {
+      "post": { "summary": "Doctor issues prescription" }
+    },
+    "/prescriptions/patient": {
+      "get": { "summary": "Patient prescription history" }
+    },
+    "/prescriptions/doctor": {
+      "get": { "summary": "Doctor issued prescriptions" }
+    },
+    "/prescriptions/{id}/download": {
+      "get": {
+        "summary": "Download prescription PDF",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ]
+      }
+    }
+  }
+}

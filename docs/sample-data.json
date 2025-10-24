@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "role": "admin",
+      "name": "Alice Rivera",
+      "email": "admin@example.com"
+    },
+    {
+      "role": "doctor",
+      "name": "Dr. Brian Hughes",
+      "email": "doctor1@example.com",
+      "specialization": "Cardiology"
+    },
+    {
+      "role": "patient",
+      "name": "Michael Chen",
+      "email": "patient1@example.com",
+      "medicalHistory": "Hypertension"
+    }
+  ],
+  "appointments": [
+    {
+      "patient": "Michael Chen",
+      "doctor": "Dr. Brian Hughes",
+      "date": "2024-06-20",
+      "startTime": "10:00",
+      "endTime": "10:30",
+      "status": "completed"
+    }
+  ],
+  "prescriptions": [
+    {
+      "appointment": "2024-06-20 10:00",
+      "doctor": "Dr. Brian Hughes",
+      "patient": "Michael Chen",
+      "medications": ["Atorvastatin 20mg"]
+    }
+  ]
+}

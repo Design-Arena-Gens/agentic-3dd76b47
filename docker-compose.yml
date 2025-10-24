@@ -1,0 +1,45 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:6.0
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    image: node:20
+    command: sh -c "npm install && npm run dev:server"
+    working_dir: /app
+    environment:
+      MONGODB_URI: mongodb://root:rootpassword@mongo:27017/aegiscare?authSource=admin
+      JWT_SECRET: super-secret-key
+      CORS_ORIGIN: http://localhost:3000
+    volumes:
+      - .:/app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+  web:
+    image: node:20
+    command: sh -c "npm install && npm run dev"
+    working_dir: /app
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:5000/api
+      MONGODB_URI: mongodb://root:rootpassword@mongo:27017/aegiscare?authSource=admin
+      JWT_SECRET: super-secret-key
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:
